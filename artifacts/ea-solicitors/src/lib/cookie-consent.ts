@@ -20,7 +20,14 @@ export function readConsent(): Consent | null {
   }
 }
 
-function clearTrackingCookies(): void {
+// Also runs at startup after a "no": tags that were running can write their
+// cookies back while the page is closing.
+export function clearTrackingCookies(): void {
+  try {
+    localStorage.removeItem("_gcl_ls");
+  } catch {
+    /* ignore */
+  }
   const parts = window.location.hostname.split(".");
   const domains = ["", ...parts.map((_, i) => `; domain=.${parts.slice(i).join(".")}`)];
   for (const cookie of document.cookie.split(";")) {

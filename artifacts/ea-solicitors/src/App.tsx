@@ -19,7 +19,7 @@ import PersonalInjuryQuiz from "@/pages/PersonalInjuryQuiz";
 import PersonalInjuryThankYou from "@/pages/PersonalInjuryThankYou";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import CookieBanner from "@/components/CookieBanner";
-import { CONSENT_CHANGED, persistAdStore } from "@/lib/cookie-consent";
+import { CONSENT_CHANGED, clearTrackingCookies, persistAdStore, readConsent } from "@/lib/cookie-consent";
 import { activatePhoneCallTracking, captureAdParams, firePhoneClickEvent } from "@/lib/tracking";
 
 const queryClient = new QueryClient();
@@ -27,6 +27,7 @@ const queryClient = new QueryClient();
 // Runs before the first render — ad params must be stashed before any
 // navigation wipes them from the URL.
 captureAdParams();
+if (readConsent() === "denied") clearTrackingCookies();
 
 // Track every click on a tel: link anywhere in the app. A single document-level
 // listener covers all 20+ phone links (header, landing pages, footers) and any
