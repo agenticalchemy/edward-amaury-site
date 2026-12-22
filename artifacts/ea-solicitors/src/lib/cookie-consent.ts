@@ -24,7 +24,10 @@ export function readConsent(): Consent | null {
 // cookies back while the page is closing.
 export function clearTrackingCookies(): void {
   try {
-    localStorage.removeItem("_gcl_ls");
+    // _gcl_ls is Google Ads; the keys holding the phone number are its number swap.
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith("_gcl") || k.includes("01228272395"))
+      .forEach((k) => localStorage.removeItem(k));
   } catch {
     /* ignore */
   }
