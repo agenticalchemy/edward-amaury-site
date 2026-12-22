@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { adStoreGet, adStoreSet } from "@/lib/cookie-consent";
 
 const SESSION_KEY = "ea_ad_headline";
 
@@ -11,12 +12,12 @@ export function useAdHeadline(fallback: string): string {
     const h1 = params.get("h1");
     if (h1 && h1.trim().length > 0) {
       const decoded = decodeURIComponent(h1.trim());
-      sessionStorage.setItem(SESSION_KEY, decoded);
+      adStoreSet(SESSION_KEY, decoded);
       return decoded;
     }
 
     // Persisted from a previous page (e.g. landing → quiz journey)
-    const stored = sessionStorage.getItem(SESSION_KEY);
+    const stored = adStoreGet(SESSION_KEY);
     if (stored && stored.trim().length > 0) {
       return stored;
     }

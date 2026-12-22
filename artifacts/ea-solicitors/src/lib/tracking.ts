@@ -1,3 +1,5 @@
+import { adStoreGet, adStoreSet, readConsent } from "@/lib/cookie-consent";
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -93,6 +95,7 @@ export function activatePhoneCallTracking(): void {
   const websiteCallLabel = import.meta.env.VITE_GOOGLE_ADS_PHONE_CONVERSION_LABEL;
   if (typeof window.gtag !== "function") return;
   if (!conversionId || !websiteCallLabel) return;
+  if (readConsent() !== "granted") return;
   window.gtag("config", `${conversionId}/${websiteCallLabel}`, {
     phone_conversion_number: "01228 272395",
   });
@@ -108,7 +111,7 @@ export function captureAdParams(): void {
     const params = new URLSearchParams(window.location.search);
     for (const key of AD_PARAM_KEYS) {
       const val = params.get(key);
-      if (val) sessionStorage.setItem(`ea_ad_${key}`, val);
+      if (val) adStoreSet(`ea_ad_${key}`, val);
     }
   } catch {
     /* tracking must never break the page */
@@ -121,7 +124,7 @@ export function getUtmParams(): Record<string, string> {
   for (const key of AD_PARAM_KEYS) {
     let val = params.get(key);
     if (!val) {
-      try { val = sessionStorage.getItem(`ea_ad_${key}`); } catch { /* ignore */ }
+      val = adStoreGet(`ea_ad_${key}`);
     }
     if (val) result[key] = val;
   }

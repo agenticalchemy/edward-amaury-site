@@ -1,5 +1,6 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { OPEN_COOKIE_SETTINGS } from "@/lib/cookie-consent";
 
 export default function PrivacyPolicy() {
   return (
@@ -175,7 +176,20 @@ export default function PrivacyPolicy() {
               </table>
             </div>
 
-            <h3 className="font-semibold text-[#1a3a4a] mt-5 mb-2">Cookies</h3>
+            <h3 id="cookies" className="font-semibold text-[#1a3a4a] mt-5 mb-2">Cookies</h3>
+            <p className="mb-3">
+              We only use analytics and advertising cookies if you say yes to them. They come from Google Analytics,
+              Google Ads and Microsoft Clarity. They show us how people use this site and which of our ads bring
+              enquiries and calls. If you say no, these are not loaded. We store your choice on your device so we
+              don't have to ask again.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+              className="mb-4 rounded-lg border-2 border-[#1a3a4a] px-4 py-2 text-sm font-semibold text-[#1a3a4a]"
+            >
+              Change my cookie choice
+            </button>
             <p>
               You can set your browser to refuse all or some browser cookies, or to alert you when websites set or
               access cookies. If you disable or refuse cookies, please note that some parts of this website may become

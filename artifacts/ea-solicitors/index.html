@@ -13,38 +13,34 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "wswgghhc9j");
-    </script>
-    <!-- End Microsoft Clarity -->
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-K7VKWQHW');</script>
-    <!-- End Google Tag Manager -->
-    <!-- Google Ads (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GOOGLE_ADS_CONVERSION_ID%"></script>
+    <!-- Analytics and ads tags. Nothing here loads until the visitor says yes to
+         cookies (see src/lib/cookie-consent.ts). Do not add tags outside eaLoadTags. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '%VITE_GOOGLE_ADS_CONVERSION_ID%');
-      gtag('config', 'G-WV81E3PZ5Z');
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      window.eaLoadTags = function () {
+        if (window.eaTagsLoaded) return;
+        window.eaTagsLoaded = true;
+        gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        gtag('js', new Date());
+        gtag('config', '%VITE_GOOGLE_ADS_CONVERSION_ID%');
+        gtag('config', 'G-WV81E3PZ5Z');
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-K7VKWQHW',
+         'https://www.googletagmanager.com/gtag/js?id=%VITE_GOOGLE_ADS_CONVERSION_ID%',
+         'https://www.clarity.ms/tag/wswgghhc9j'].forEach(function (src) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = src;
+          document.head.appendChild(s);
+        });
+      };
+      try { if (localStorage.getItem('ea_cookie_consent') === 'granted') window.eaLoadTags(); } catch (e) {}
     </script>
-    <!-- End Google Ads / GA4 -->
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K7VKWQHW"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -18,6 +18,8 @@ import PersonalInjuryLanding from "@/pages/PersonalInjuryLanding";
 import PersonalInjuryQuiz from "@/pages/PersonalInjuryQuiz";
 import PersonalInjuryThankYou from "@/pages/PersonalInjuryThankYou";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import CookieBanner from "@/components/CookieBanner";
+import { CONSENT_CHANGED, persistAdStore } from "@/lib/cookie-consent";
 import { activatePhoneCallTracking, captureAdParams, firePhoneClickEvent } from "@/lib/tracking";
 
 const queryClient = new QueryClient();
@@ -37,6 +39,16 @@ function PhoneClickTracker() {
   useEffect(() => {
     activatePhoneCallTracking();
   }, [location]);
+
+  // Said yes part-way through a visit: start call tracking and keep the ad details.
+  useEffect(() => {
+    const onConsent = () => {
+      persistAdStore();
+      activatePhoneCallTracking();
+    };
+    window.addEventListener(CONSENT_CHANGED, onConsent);
+    return () => window.removeEventListener(CONSENT_CHANGED, onConsent);
+  }, []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -98,6 +110,7 @@ function App() {
           <ScrollToTop />
           <PhoneClickTracker />
           <Router />
+          <CookieBanner />
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
